@@ -32,7 +32,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🎙️ CREMA-D Speech Emotion Recognition (SER) Dashboard")
+st.title("CREMA-D Speech Emotion Recognition (SER) Dashboard")
 
 RELEASE_ZIP_URL = "https://github.com/kaitingtxn-maker/CremaD-v2/releases/download/zip/AudioWAV.zip"
 
@@ -681,7 +681,7 @@ if not df.empty:
         st.subheader("Real-Time Speech Emotion Prediction")
 
         if "trained_model" not in st.session_state:
-            st.info("👈 Train a classifier first in **Tab 4 (Model Training & Evaluation)** to unlock live emotion prediction.")
+            st.info("If you haven't done so in **Tab 4 (Model Training & Evaluation)**, please do it first and then come back to see the results")
         else:
             model = st.session_state["trained_model"]
             model_name = st.session_state["trained_model_name"]
@@ -738,7 +738,7 @@ if not df.empty:
                 res_col1, res_col2 = st.columns(2)
                 res_col1.metric("Predicted Emotion", pred_label)
                 if ground_truth:
-                    match_status = "✅ Match" if pred_label == ground_truth else "❌ Mismatch"
+                    match_status = "Match" if pred_label == ground_truth else "Mismatch"
                     res_col2.metric("Actual Ground Truth", f"{ground_truth} ({match_status})")
 
                 if hasattr(model, "predict_proba"):
